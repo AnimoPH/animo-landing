@@ -1,0 +1,31 @@
+---
+import { screens } from '../data/site';
+---
+<section class="sec screens" id="app">
+  <div class="wrap">
+    <h2>One app for the farmer and the buyer</h2>
+    <p class="lead">Real screens, in Filipino. Tap a step or swipe the phone.</p>
+    <div class="show">
+      <div class="phone">
+        <div class="vp" id="vp" aria-live="polite">
+          {screens.map((s, i) => (
+            <div class={i === 0 ? 'sc on' : 'sc'}>
+              <img src={s.src} width={s.width} height={s.height} alt={s.alt} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="App screens">
+        {screens.map((s, i) => (
+          <button role="tab" aria-selected={i === 0 ? 'true' : 'false'}>
+            <b>{s.title}</b><span>{s.text}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/showcase.js';
+</script>

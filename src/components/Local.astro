@@ -1,0 +1,11 @@
+---
+import { local } from '../data/site';
+---
+<section class="sec" id="ph">
+  <div class="wrap">
+    <h2>Made for Philippine palay</h2>
+    <dl class="local">
+      {local.map((l) => <div><dt>{l.title}</dt><dd>{l.text}</dd></div>)}
+    </dl>
+  </div>
+</section>

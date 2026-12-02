@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import WinsBand from '../components/WinsBand.astro';
+import Problem from '../components/Problem.astro';
+import HowItHelps from '../components/HowItHelps.astro';
+import AppShowcase from '../components/AppShowcase.astro';
+import Local from '../components/Local.astro';
+import Team from '../components/Team.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+---
+<Base
+  title="Animo | AI-powered palay marketplace"
+  description="Smarter prices, traceable sales: an AI-powered, blockchain-backed palay marketplace made for the Philippines."
+  ogTitle="Animo | Smarter prices. Traceable sales."
+  ogDescription="An AI-powered, blockchain-backed palay marketplace made for the Philippines."
+>
+  <Nav />
+  <Hero />
+  <WinsBand />
+  <Problem />
+  <HowItHelps />
+  <AppShowcase />
+  <Local />
+  <Team />
+  <Contact />
+  <Footer />
+</Base>

@@ -1,0 +1,10 @@
+---
+import { nav } from '../data/site';
+---
+<div class="wrap top">
+  <a href="#top"><img src="/img/Animo-Logo.png" alt="Animo" /></a>
+  <nav>
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+  </nav>
+  <a class="btn" href="#contact">Contact us</a>
+</div>

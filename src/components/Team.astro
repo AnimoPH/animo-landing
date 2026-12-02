@@ -1,0 +1,12 @@
+---
+import { team } from '../data/site';
+---
+<section class="sec team" id="team">
+  <div class="wrap">
+    <h2>The team</h2>
+    <p class="lead">BS Computer Science students building for Philippine farmers.</p>
+    <dl class="credits">
+      {team.map((t) => <div><dt>{t.name}</dt><i></i><dd>{t.role}</dd></div>)}
+    </dl>
+  </div>
+</section>

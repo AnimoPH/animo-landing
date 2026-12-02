@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { email } from '../data/site';
+import '../styles/privacy.css';
+---
+<Base title="Privacy | Animo" description="How the Animo website handles your data.">
+  <main>
+    <header><a href="/"><img src="/img/Animo-Logo.png" alt="Animo" /></a></header>
+    <h1>Privacy</h1>
+    <p class="upd">Last updated 2 December 2026</p>
+
+    <h2>Who we are</h2>
+    <p>
+      Animo is a student thesis project built by a team of BS Computer Science students in the Philippines. You can
+      reach us at <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+
+    <h2>What this website collects</h2>
+    <p>Nothing from you directly. The site has no forms, no accounts, no analytics and no cookies of its own.</p>
+    <p>
+      When a page loads, our hosting provider (Vercel) receives basic connection data such as your IP address. The
+      fonts are served from this site, so no other company receives it.
+    </p>
+
+    <h2>If you email us</h2>
+    <p>
+      We receive your email address and your message. We use them only to reply to you and keep them only as long as
+      the conversation needs. We do not sell them or share them with anyone else. Ask us to delete them and we will.
+    </p>
+
+    <h2>The screens and prices on this site</h2>
+    <ul>
+      <li>They come from a test build of the app.</li>
+      <li>Names, numbers and prices shown are test values, not real users or live market prices.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>
+      Under the Data Privacy Act of 2012 (Republic Act 10173) you can ask to see, correct or delete the personal data
+      we hold about you, and object to how we use it. Email us to do so. You can also complain to the National Privacy
+      Commission at <a href="https://privacy.gov.ph">privacy.gov.ph</a>.
+    </p>
+
+    <h2>Changes</h2>
+    <p>If this changes, the date above changes with it.</p>
+  </main>
+</Base>

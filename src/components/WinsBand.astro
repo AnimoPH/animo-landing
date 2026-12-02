@@ -1,0 +1,9 @@
+---
+import { wins, winsBy } from '../data/site';
+---
+<section class="band" id="wins" aria-label="Competition results">
+  <div class="wrap">
+    {wins.map((w) => <div class="win"><b>{w.title}</b><span>{w.text}</span></div>)}
+    <p class="by">{winsBy}</p>
+  </div>
+</section>

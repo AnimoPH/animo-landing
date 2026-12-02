@@ -1,0 +1,18 @@
+---
+import { help } from '../data/site';
+---
+<section class="sec pt0" id="how">
+  <div class="wrap">
+    <h2>How Animo helps</h2>
+    <p class="lead">Three things that change how a sale goes.</p>
+    <div class="ledger">
+      {help.map((h) => (
+        <div class="lrow">
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
+          <p class="where">{h.where}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
