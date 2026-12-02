@@ -76,7 +76,7 @@ export const local = [
 
 export const team = [
   { name: 'Meinard Edrei S. Santos', role: 'Project Lead, Full-Stack Engineer' },
-  { name: 'Louigie Caday', role: 'Backend and Database Engineer' },
+  { name: 'Louigie Caday', role: 'Backend and Blockchain Engineer' },
   { name: 'Eric D. Lor', role: 'Mobile Developer, UX Researcher' },
   { name: 'Jayson Huub M. Partido', role: 'Frontend Developer, UI Designer' },
 ];
