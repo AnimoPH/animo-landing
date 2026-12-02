@@ -6,6 +6,8 @@ interface Props {
   ogDescription?: string;
 }
 const { title, description, ogTitle = title, ogDescription = description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/img/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -21,7 +23,14 @@ const { title, description, ogTitle = title, ogDescription = description } = Ast
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:locale" content="en_PH" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Animo: smarter prices, traceable sales" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/img/icon-green.png" />
     <link rel="apple-touch-icon" href="/img/icon-green.png" />
   </head>
