@@ -1,7 +1,46 @@
+---
+import { farTop, nearTop, skyline, quarryBottom, QUARRY_X0, QUARRY_X1, treeTop } from '../scripts/horizon-data.js';
+
+// Static landscape for the first paint and for browsers without WebGL2:
+// the same traced horizon, in photo pixels.
+const line = (fn: (x: number) => number, a: number, b: number, step = 4) => {
+  const pts: string[] = [];
+  for (let x = a; x <= b; x += step) pts.push(`${x} ${fn(x).toFixed(1)}`);
+  if ((b - a) % step) pts.push(`${b} ${fn(b).toFixed(1)}`);
+  return pts.join(' ');
+};
+const area = (fn: (x: number) => number, a: number, b: number, bottom = 460) => `M${a} ${bottom} L${line(fn, a, b)} L${b} ${bottom} Z`;
+const far = area(farTop, 600, 1920);
+const near = area(nearTop, -640, 1920);
+const quarryBack: string[] = [];
+for (let x = QUARRY_X1; x >= QUARRY_X0; x -= 2) quarryBack.push(`${x} ${quarryBottom(x).toFixed(1)}`);
+const quarry = `M${line(skyline, QUARRY_X0, QUARRY_X1, 2)} L${quarryBack.join(' ')} Z`;
+const trees = area((x) => treeTop(x) - 1.5 + Math.sin(x * 0.61) * 1.4 + Math.sin(x * 1.7) * 0.8, -640, 1920);
+---
 <header class="hero" id="top">
+  <div class="scene" aria-hidden="true">
+    <div class="still">
+      <svg class="land" viewBox="-640 330 2560 130" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="field-edge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b9a75c" />
+            <stop offset="1" stop-color="#6f8a3a" />
+          </linearGradient>
+        </defs>
+        <path d={far} fill="#8aa293" />
+        <path d={near} fill="#4f6d45" />
+        <path d={quarry} fill="#d9ceb5" />
+        <path d={trees} fill="#284126" />
+        <rect x="-640" y="443" width="2560" height="17" fill="url(#field-edge)" />
+      </svg>
+    </div>
+    <canvas></canvas>
+    <img class="sun" src="/img/icon-green.png" alt="" width="228" height="186" />
+    <div class="veil"></div>
+  </div>
   <div class="wrap">
     <div class="copy">
-      <h1>Smarter prices. Traceable sales.</h1>
+      <h1><span>Smarter prices.</span> <span>Traceable sales.</span></h1>
       <p>
         An AI-powered, blockchain-backed palay marketplace made for the Philippines. Every listing gets a market-based
         price that locks, so farmer and buyer see the same number.
@@ -11,17 +50,18 @@
         <a class="btn alt" href="#how">How it works</a>
       </div>
     </div>
-    <figure class="board" aria-label="Sample price board">
-      <h2>Alamin ang presyo bago ka magbenta</h2>
-      <p class="big">₱23.82<small>bawat kilo</small></p>
-      <p class="cap">Halimbawa: tuyong palay, Grade A</p>
-      <ul>
-        <li>Batay sa presyo sa merkado</li>
-        <li>Naka-lock sa listing, hindi nababago</li>
-        <li>Pareho ang presyong nakikita ng magsasaka at mamimili</li>
-      </ul>
-      <p class="foot">Mula bukid, diretso sa mamimili.</p>
-      <p class="sample">Halimbawa mula sa test build, hindi live na presyo.</p>
-    </figure>
   </div>
 </header>
+
+<script>
+  // The static landscape paints first; the live scene loads now but starts
+  // once the page is idle, so it never competes with the first paint.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero && 'WebGL2RenderingContext' in window) {
+    const scene = import('../scripts/hero-scene.js');
+    scene.catch(() => {});
+    const go = () => scene.then((m) => m.start(hero)).catch(() => hero.classList.remove('is-live'));
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 900 });
+    else setTimeout(go, 50);
+  }
+</script>
